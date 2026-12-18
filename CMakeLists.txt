@@ -137,8 +137,8 @@ if(GLSLC_FOUND)
 
 
 
-    compile_shader(dodeca.vert)
-    compile_shader(dodeca.frag)
+    compile_shader(lighting.vert)
+    compile_shader(lighting.frag)
 
     add_custom_target(shaders DEPENDS ${_SHADER_BINARIES})
     add_dependencies(${PROJECT_NAME} shaders)
