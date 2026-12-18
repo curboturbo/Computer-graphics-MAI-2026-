@@ -12,12 +12,12 @@
 #ifdef _MSC_VER
 #pragma warning(push)
 #pragma warning(disable: 4100 4189 4324)
-#endif // _MSC_VER
+#endif
 #define VMA_IMPLEMENTATION
 #include <vk_mem_alloc.h>
 #ifdef _MSC_VER
 #pragma warning(pop)
-#endif // _MSC_VER
+#endif
 
 #include <backends/imgui_impl_vulkan.h>
 
@@ -59,7 +59,6 @@ VkCommandPool vk_imgui_command_pool;
 VkCommandBuffer vk_imgui_command_buffer;
 
 VkFormat selectDepthFormat(VkPhysicalDevice physical_device) {
-	// Prefer the original format and preserve stencil support in the fallback.
 	const VkFormat candidates[] = {
 		VK_FORMAT_D24_UNORM_S8_UINT,
 		VK_FORMAT_D32_SFLOAT_S8_UINT,
@@ -75,8 +74,6 @@ VkFormat selectDepthFormat(VkPhysicalDevice physical_device) {
 
 	return VK_FORMAT_UNDEFINED;
 }
-// IMGUI_IMPL_VULKAN_MINIMUM_SAMPLER_POOL_SIZE
-// IMGUI_IMPL_VULKAN_MINIMUM_SAMPLED_IMAGE_POOL_SIZE,
 bool initializeImGUI() {
 	const VkDescriptorPoolSize descriptor_pool_sizes[] = {
 		{
@@ -88,7 +85,6 @@ bool initializeImGUI() {
 			.descriptorCount = 1000,
 		},
 	};
-	// uint32_t(vk_swapchain_images.size()),
 	const VkDescriptorPoolCreateInfo descriptor_pool = {
 		.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO,
 		.flags = VK_DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT,
@@ -383,7 +379,7 @@ bool rebuildSwapchain(uint32_t width, uint32_t height) {
 	return true;
 }
 
-} // namespace
+}
 
 Context context;
 
@@ -411,11 +407,8 @@ bool initialize(GLFWwindow* const window) {
 
 	vkb::PhysicalDeviceSelector pds(vkb_instance, vk_surface);
 
-	VkPhysicalDeviceVulkan13Features features13{};
-	features13.dynamicRendering = VK_TRUE;
 	auto pds_result = pds.prefer_gpu_device_type(vkb::PreferredDeviceType::discrete)
 						 .set_minimum_version(1, 3)
-						 .set_required_features_13(features13)
 						 .require_present()
 						 .select();
 	if (!pds_result) {
@@ -800,4 +793,4 @@ void submitAndPresent() {
 	}
 }
 
-} // namespace graphics::internal
+}
