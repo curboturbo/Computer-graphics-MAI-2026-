@@ -69,6 +69,7 @@ int main() {
 	if (!application::initialize()) {
 		std::cerr << "Failed to initialize application\n";
 		status = EXIT_FAILURE;
+		application::shutdown();
 		goto err_application_init;
 	}
 
@@ -83,6 +84,10 @@ int main() {
 		ImGui::Render();
 
 		graphics::internal::FrameData fd = graphics::internal::prepare();
+		if (fd.command_buffer == VK_NULL_HANDLE) {
+			status = EXIT_FAILURE;
+			break;
+		}
 		application::render(fd);
 		graphics::internal::submitAndPresent();
 	}
@@ -99,5 +104,5 @@ err_imgui_init:
 err_null_window:
 	glfwTerminate();
 
-	return 0;
+	return status;
 }
