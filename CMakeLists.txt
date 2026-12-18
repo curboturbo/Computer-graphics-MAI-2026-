@@ -41,7 +41,6 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
     CXX_STANDARD 20
 )
 
-# Dependencies
 
 FetchContent_Declare(
     glfw
@@ -67,35 +66,23 @@ FetchContent_Declare(
     GIT_TAG v1.92.9
 )
 
-# stb_image
-FetchContent_Declare(
-    stb
-    GIT_REPOSITORY https://github.com/nothings/stb.git
-    GIT_TAG master
-)
-
-# Vulkan
 
 find_package(Vulkan REQUIRED)
 
-# GLFW configuration
 
 set(GLFW_LIBRARY_TYPE STATIC)
 set(GLFW_BUILD_EXAMPLES OFF)
 set(GLFW_BUILD_TESTS OFF)
 set(GLFW_BUILD_DOCS OFF)
 
-# Download dependencies
 
 FetchContent_MakeAvailable(
     glfw
     vk-bootstrap
     VulkanMemoryAllocator
     imgui
-    stb
 )
 
-# Link libraries
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
     glfw
@@ -104,15 +91,12 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     GPUOpen::VulkanMemoryAllocator
 )
 
-# Include directories
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${imgui_SOURCE_DIR}
     ${imgui_SOURCE_DIR}/backends
-    ${stb_SOURCE_DIR}
 )
 
-# ImGui sources
 
 target_sources(${PROJECT_NAME} PRIVATE
     ${imgui_SOURCE_DIR}/backends/imgui_impl_glfw.cpp
@@ -124,7 +108,6 @@ target_sources(${PROJECT_NAME} PRIVATE
     ${imgui_SOURCE_DIR}/imgui_demo.cpp
 )
 
-# Compile shaders
 
 find_program(GLSLC_FOUND glslc)
 
@@ -152,15 +135,10 @@ if(GLSLC_FOUND)
         list(APPEND _SHADER_BINARIES ${SHADER_BINARY_PATH})
     endmacro()
 
-    # Compile shaders
 
-    # compile_shader(example.vert)
-    # compile_shader(example.frag)
-    # compile_shader(rect.vert)
-    # compile_shader(rect.frag)
 
-    compile_shader(lighting.vert)
-    compile_shader(lighting.frag)
+    compile_shader(dodeca.vert)
+    compile_shader(dodeca.frag)
 
     add_custom_target(shaders DEPENDS ${_SHADER_BINARIES})
     add_dependencies(${PROJECT_NAME} shaders)
